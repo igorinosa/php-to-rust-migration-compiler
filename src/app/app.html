@@ -1,0 +1,76 @@
+<div class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <!-- 3-Zone Top Bar Contract -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-8">
+      <!-- Zone 1: Single-element brand wordmark -->
+      <a
+        routerLink="/workbench"
+        class="text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
+      >
+        PHP2Rust Compiler
+      </a>
+
+      <!-- Zone 2: 4 single-line text navigation links (desktop) -->
+      <nav aria-label="Primary workspace navigation" class="hidden md:flex items-center gap-6">
+        @for (item of navItems; track item.id) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="border-orange-700 text-slate-950"
+            [routerLinkActiveOptions]="{ exact: true }"
+            [attr.aria-current]="state.activeTab() === item.id ? 'page' : null"
+            class="py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 border-b-2 border-transparent text-slate-600 hover:text-slate-950 hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+
+      <!-- Zone 3: 1 primary action -->
+      <div class="shrink-0">
+        <button
+          type="button"
+          (click)="compileAndFocus()"
+          class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-orange-700 rounded-lg hover:bg-orange-800 transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+        >
+          <mat-icon class="!text-[18px] !w-[18px] !h-[18px]" aria-hidden="true">play_arrow</mat-icon>
+          <span>Compile PHP</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile navigation row -->
+    <nav aria-label="Mobile workspace navigation" class="md:hidden border-t border-slate-200 px-4 py-2 flex items-center gap-4 overflow-x-auto">
+      @for (item of navItems; track item.id) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="border-orange-700 text-slate-950"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [attr.aria-current]="state.activeTab() === item.id ? 'page' : null"
+          class="py-2 px-1 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 border-transparent text-slate-600 min-h-[44px] inline-flex items-center"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </header>
+
+  <!-- Main Workspace Viewport -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <router-outlet />
+  </main>
+
+  <!-- Minimal Clean Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>PHP-to-Rust Migration Compiler · Deterministic PHP & Laravel package conversion</span>
+      <div class="flex items-center gap-4">
+        <a routerLink="/ir-mappings" class="hover:text-slate-800 underline">
+          Laravel Mapping Guide
+        </a>
+        <a routerLink="/registry" class="hover:text-slate-800 underline">
+          Package Registry
+        </a>
+      </div>
+    </div>
+  </footer>
+</div>

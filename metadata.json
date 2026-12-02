@@ -1,0 +1,6 @@
+{
+  "name": "PHP-to-Rust Migration Compiler",
+  "description": "Deterministic 7-stage compiler that transforms PHP and Laravel Composer packages into verified, behaviour-preserving native Rust crates with optional AI exception resolution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
